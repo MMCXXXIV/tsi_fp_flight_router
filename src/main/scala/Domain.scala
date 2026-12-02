@@ -2,6 +2,7 @@ package flights
 
 type City = String
 type Network = Map[City, List[Flight]]
+type Path = List[Flight]
 
 enum FlightError:
   case InvalidRow(raw: String)

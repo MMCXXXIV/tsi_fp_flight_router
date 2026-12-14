@@ -9,6 +9,7 @@ enum FlightError:
   case InvalidNumber(raw: String)
   case NegativeDistance(value: Double)
   case NegativeCost(value: Double)
+  case NegativeDuration(value: Int)
   case SameOriginAndDestination(city: City)
   case RouteNotFound(from: City, to: City)
 
@@ -17,13 +18,15 @@ final case class Flight(
                          from: City,
                          to: City,
                          distanceKm: Double,
-                         costEur: Double
+                         costEur: Double,
+                         durationMin: Int
                        )
 
 final case class Route(
                         flights: List[Flight],
                         totalDistance: Double,
-                        totalCost: Double
+                        totalCost: Double,
+                        totalDurationMin: Int
                       )
 
 final case class RouteReport(

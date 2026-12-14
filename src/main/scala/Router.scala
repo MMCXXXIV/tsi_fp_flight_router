@@ -8,10 +8,11 @@ object Router:
     flights.groupBy(_.from)
 
   def toRoute(flights: List[Flight]): Route =
-    val totalDist = flights.map(_.distanceKm).sum()
-    val totalCost = flights.map(_.costEur).sum()
+    val totalDist = flights.map(_.distanceKm).sum
+    val totalCost = flights.map(_.costEur).sum
+    val totalDuration = flights.map(_.durationMin).sum
 
-    Route(flights, totalDist, totalCost)
+    Route(flights, totalDist, totalCost, totalDuration)
 
   def findBestRoute(
                      network: Network,

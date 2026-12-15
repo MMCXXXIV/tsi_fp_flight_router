@@ -20,5 +20,10 @@ jobs:
           java-version: 21
           cache: sbt
 
+      - name: Setup sbt
+        uses: sbt/setup-sbt@v1
+
       - name: Compile and run tests
+        env:
+          COURSIER_MIRRORS: https://repo1.maven.org/maven2=https://maven-central.storage-download.googleapis.com/maven2
         run: sbt test
